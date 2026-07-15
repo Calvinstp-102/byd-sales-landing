@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BYD Sales Landing Page
+
+Landing page one-page untuk sales BYD, dibangun untuk konversi pengunjung jadi chat WhatsApp langsung ke sales.
+
+**Referensi desain awal:** [officialbydserpong.com](https://www.officialbydserpong.com/)
+
+## Tech Stack
+
+- **Next.js 16** (App Router) — React framework dengan SSR/SSG untuk SEO
+- **TypeScript** — type safety
+- **Tailwind CSS v4** — styling (config via `app/globals.css`, bukan `tailwind.config.js`)
+- **next/font** — Unbounded (display), Plus Jakarta Sans (body), IBM Plex Mono (angka/harga)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cara Update Konten
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Semua data yang sering berubah **wajib** diedit lewat 2 file ini — jangan hardcode di komponen:
 
-## Learn More
+| File | Isi |
+|---|---|
+| `data/site-config.ts` | Nama sales, nama dealer, nomor WhatsApp, foto profil, alamat, social media links, promo, value proposition |
+| `data/products.ts` | List produk mobil (nama, harga, deskripsi, foto, benefit) |
 
-To learn more about Next.js, take a look at the following resources:
+### Nomor WhatsApp
+Format: `62` + nomor tanpa `0` di depan, tanpa spasi/strip. Contoh: `6281234567890`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Gambar
+Semua gambar disimpan di `public/images/`:
+```
+public/images/
+├── profile-placeholder.jpg   → foto sales
+├── promo-placeholder.jpg     → banner promo
+└── products/
+    ├── seal-placeholder.jpg
+    └── ...
+```
+Path di `site-config.ts`/`products.ts` merujuk ke folder ini (`/images/...` = `public/images/...`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Rekomendasi sebelum upload:
+- Compress dulu (pakai [TinyPNG](https://tinypng.com) atau [Squoosh](https://squoosh.app))
+- Foto profil sales: ~800x800px (persegi)
+- Foto produk: ~1200x900px (rasio 4:3)
+- Nama file huruf kecil + strip, tanpa spasi (`byd-seal-cosmos-black.jpg`)
 
-## Deploy on Vercel
+### Google Maps Embed
+Ambil URL dari atribut `src` di kode embed Google Maps (Share → Embed a map), isi ke `mapEmbedUrl` di `site-config.ts`. Jangan copy seluruh tag `<iframe>`-nya, cukup URL-nya aja.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Matiin section Promo
+Set `promo.active: false` di `site-config.ts` kalau lagi gak ada promo — section-nya otomatis hilang dari halaman.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Struktur Project
+
+```
+app/
+├── layout.tsx        # font, metadata SEO, JSON-LD structured data
+├── page.tsx           # susunan section halaman utama
+├── sitemap.ts         # auto-generate sitemap.xml
+├── robots.ts           # auto-generate robots.txt
+└── globals.css         # design tokens (warna, font)
+
+components/              # 1 section = 1 file
+data/
+├── site-config.ts       # SEMUA data dynamic
+└── products.ts           # list produk
+```
+
+## Design Tokens
+
+Warna & font di-define sebagai CSS variable di `app/globals.css`, dipakai di komponen lewat Tailwind semantic class (`bg-accent`, `text-brass`, `border-line`, dll) — bukan hex code manual. Ganti tema cukup edit 1 file ini.
+
+## SEO Checklist Sebelum Go-Live
+
+- [ ] Ganti URL placeholder di `app/sitemap.ts` dan `app/robots.ts` dengan domain asli
+- [ ] Isi metadata di `app/layout.tsx` (title, description) sesuai final
+- [ ] Setup Google Search Console, submit sitemap
+- [ ] Setup Google Analytics 4
+- [ ] Test structured data di [Rich Results Test](https://search.google.com/test/rich-results)
+
+## Deployment
+
+Deploy via [Vercel](https://vercel.com), connect ke repo GitHub ini. Domain custom di-connect lewat Vercel dashboard → Settings → Domains.
