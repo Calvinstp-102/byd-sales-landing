@@ -15,12 +15,12 @@ export default function ProductCatalog() {
                             key={product.id}
                             className="group rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-lg"
                         >
-                            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-accent/5">
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-xl p-4">
                                 <Image
                                     src={product.image}
                                     alt={product.name}
                                     fill
-                                    className="object-cover transition-transform group-hover:scale-105"
+                                    className="object-contain transition-transform group-hover:scale-105"
                                 />
                             </div>
 
@@ -38,6 +38,8 @@ export default function ProductCatalog() {
                                 href={getWhatsAppLink(
                                     `Halo ${siteConfig.salesName}, saya ingin tanya-tanya seputar produk BYD ${product.name}.`
                                 )}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-accent px-4 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-white"
                             >
                                 Order Now

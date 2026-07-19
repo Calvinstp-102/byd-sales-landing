@@ -20,6 +20,8 @@ export default function Promo() {
                             href={getWhatsAppLink(
                                 `Halo ${siteConfig.salesName}, saya ingin tanya-tanya seputar promo BYD.`
                             )}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-accent transition-transform hover:scale-105"
                         >
                             Learn More

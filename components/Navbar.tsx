@@ -16,7 +16,9 @@ export default function Navbar() {
                     </a>
                     <a
                         href={`https://api.whatsapp.com/send?phone=${siteConfig.whatsappNumber}`}
-                        className="rounded-full bg-accent px-4 py-2 text-white shadow-[0_0_24px_-6px_var(--accent)] transition-transform hover:scale-105"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full bg-accent px-4 py-2 text-white shadow-lg shadow-accent/20 hover:shadow-xl transition-transform hover:-translate-y-0.5"
                     >
                         Chat WhatsApp
                     </a>

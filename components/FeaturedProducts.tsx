@@ -17,12 +17,12 @@ export default function FeaturedProducts() {
                             className={`grid gap-10 sm:grid-cols-2 sm:items-center ${index % 2 === 1 ? "sm:[&>*:first-child]:order-2" : ""
                                 }`}
                         >
-                            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-accent/5">
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl p-6">
                                 <Image
                                     src={product.image}
                                     alt={product.name}
                                     fill
-                                    className="object-cover"
+                                    className="object-contain"
                                 />
                             </div>
 
@@ -55,7 +55,9 @@ export default function FeaturedProducts() {
                                     href={getWhatsAppLink(
                                         `Halo ${siteConfig.salesName}, saya ingin tanya-tanya seputar produk BYD ${product.name}.`
                                     )}
-                                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-white shadow-[0_0_32px_-8px_var(--accent)] transition-transform hover:scale-105"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-white shadow-lg shadow-accent/20 hover:shadow-xl transition-transform hover:-translate-y-0.5"
                                 >
                                     Buy Now
                                 </a>
