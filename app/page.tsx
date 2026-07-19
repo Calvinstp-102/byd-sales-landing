@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import AboutSales from "@/components/AboutSales";
+import TestDrive from "@/components/TestDrive";
 import FeaturedProducts from "@/components/FeaturedProducts";
 import ProductCatalog from "@/components/ProductCatalog";
 import Promo from "@/components/Promo";
@@ -15,6 +16,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <AboutSales />
+        <TestDrive />
         <FeaturedProducts />
         <ProductCatalog />
         <Promo />

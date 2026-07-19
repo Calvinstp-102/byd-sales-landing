@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import { Unbounded, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import { siteConfig } from "@/data/site-config";
 import "./globals.css";
 
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["600", "800"],
+  weight: ["500", "600", "700"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -55,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${unbounded.variable} ${jakarta.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${playfair.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script
