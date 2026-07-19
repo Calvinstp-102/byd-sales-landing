@@ -10,16 +10,6 @@ export type Product = {
 
 export const products: Product[] = [
     {
-        id: "denza-d9",
-        name: "Denza D9",
-        startingPrice: "935.000.000",
-        description:
-            "MPV listrik premium dengan kabin luas dan desain mewah, cocok untuk perjalanan keluarga jarak jauh.",
-        image: "/images/products/denza-d9.jpg",
-        featured: true,
-        benefits: ["Jarak tempuh 600 km / Baterai 103 kWh"],
-    },
-    {
         id: "seal",
         name: "BYD Seal",
         startingPrice: "630.500.000",
@@ -30,14 +20,14 @@ export const products: Product[] = [
         benefits: ["Jarak tempuh 580–650 km / Baterai 82,56 kWh"],
     },
     {
-        id: "sealion-7",
-        name: "BYD Sealion 7",
-        startingPrice: "620.500.000",
+        id: "atto1",
+        name: "BYD Atto 1",
+        startingPrice: "199.000.000",
         description:
-            "SUV coupe listrik dengan desain sporty dan performa tangguh untuk berbagai medan.",
-        image: "/images/products/sealion-7.jpg",
+            "City car listrik dengan harga paling terjangkau di lineup BYD, pas buat yang baru mulai beralih ke EV.",
+        image: "/images/products/atto1.jpg",
         featured: false,
-        benefits: ["Jarak tempuh 542–567 km / Baterai 82,56 kWh"],
+        benefits: ["Jarak tempuh 300–380 km / Baterai 30,08–38,88 kWh"],
     },
     {
         id: "atto3",
@@ -48,6 +38,26 @@ export const products: Product[] = [
         image: "/images/products/atto3.jpg",
         featured: true,
         benefits: ["Jarak tempuh 410 km / Baterai 49,92 kWh", "Varian terbaru"],
+    },
+    {
+        id: "denza-d9",
+        name: "Denza D9",
+        startingPrice: "935.000.000",
+        description:
+            "MPV listrik premium dengan kabin luas dan desain mewah, cocok untuk perjalanan keluarga jarak jauh.",
+        image: "/images/products/denza-d9.jpg",
+        featured: true,
+        benefits: ["Jarak tempuh 600 km / Baterai 103 kWh"],
+    },
+    {
+        id: "sealion-7",
+        name: "BYD Sealion 7",
+        startingPrice: "620.500.000",
+        description:
+            "SUV coupe listrik dengan desain sporty dan performa tangguh untuk berbagai medan.",
+        image: "/images/products/sealion-7.jpg",
+        featured: false,
+        benefits: ["Jarak tempuh 542–567 km / Baterai 82,56 kWh"],
     },
     {
         id: "m6",
@@ -78,15 +88,5 @@ export const products: Product[] = [
         image: "/images/products/dolphin.jpg",
         featured: false,
         benefits: ["Jarak tempuh 410–490 km / Baterai 44,9–60,48 kWh"],
-    },
-    {
-        id: "atto1",
-        name: "BYD Atto 1",
-        startingPrice: "199.000.000",
-        description:
-            "City car listrik dengan harga paling terjangkau di lineup BYD, pas buat yang baru mulai beralih ke EV.",
-        image: "/images/products/atto1.jpg",
-        featured: false,
-        benefits: ["Jarak tempuh 300–380 km / Baterai 30,08–38,88 kWh"],
     },
 ];
