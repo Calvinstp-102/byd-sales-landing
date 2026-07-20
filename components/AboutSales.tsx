@@ -1,7 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { siteConfig, getWhatsAppLink } from "@/data/site-config";
 
 export default function AboutSales() {
+    const [showPricelist, setShowPricelist] = useState(false);
+
     return (
         <section className="border-t border-line py-20 sm:py-28">
             <div className="mx-auto grid max-w-6xl gap-12 px-6 sm:grid-cols-2 sm:items-center">
@@ -40,18 +45,58 @@ export default function AboutSales() {
                         ))}
                     </div>
 
-                    <a
-                        href={getWhatsAppLink(
-                            `Halo ${siteConfig.salesName}, saya ingin tanya-tanya seputar produk BYD.`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-8 inline-flex items-center gap-2 rounded-full border border-navy px-7 py-3 font-medium text-navy transition-colors hover:bg-navy hover:text-white"
-                    >
-                        Lihat Daftar Harga
-                    </a>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                        <button
+                            onClick={() => setShowPricelist(true)}
+                            className="inline-flex items-center gap-2 rounded-full border border-navy px-7 py-3 font-medium text-navy transition-colors hover:bg-navy hover:text-white"
+                        >
+                            Lihat Daftar Harga
+                        </button>
+
+                        <a
+                            href={getWhatsAppLink(
+                                `Halo ${siteConfig.salesName}, saya ingin tanya-tanya seputar produk BYD.`
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                        >
+                            Contact {siteConfig.salesName}
+                        </a>
+                    </div>
                 </div>
             </div>
+
+            {/* Modal pricelist */}
+            {showPricelist && (
+                <div
+                    onClick={() => setShowPricelist(false)}
+                    className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 [animation:fade-slide-in_0.2s_ease-out]"
+                >
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="relative w-full max-w-2xl"
+                    >
+                        <button
+                            onClick={() => setShowPricelist(false)}
+                            aria-label="Tutup"
+                            className="absolute -top-4 -right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white shadow-lg"
+                        >
+                            ✕
+                        </button>
+
+                        <div className="max-h-[85vh] overflow-auto rounded-lg bg-surface p-2">
+                            <Image
+                                src={siteConfig.pricelistImage}
+                                alt="Daftar harga BYD"
+                                width={800}
+                                height={1100}
+                                className="h-auto w-full rounded"
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
         </section>
     );
 }

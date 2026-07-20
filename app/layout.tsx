@@ -16,10 +16,10 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.dealerName} — ${siteConfig.salesName}`,
+  title: `${siteConfig.dealerName} — Dealer BYD Kelapa Gading, Sunter & Tanjung Priok`,
   description: siteConfig.tagline,
   openGraph: {
-    title: `${siteConfig.dealerName} — ${siteConfig.salesName}`,
+    title: `${siteConfig.dealerName} — Dealer BYD Kelapa Gading, Sunter & Tanjung Priok`,
     description: siteConfig.tagline,
     type: "website",
   },
@@ -41,6 +41,10 @@ export default function RootLayout({
       "@type": "PostalAddress",
       streetAddress: siteConfig.address,
     },
+    areaServed: siteConfig.serviceAreas.map((area) => ({
+      "@type": "Place",
+      name: area,
+    })),
     employee: {
       "@type": "Person",
       name: siteConfig.salesName,

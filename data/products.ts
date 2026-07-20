@@ -72,7 +72,7 @@ export const products: Product[] = [
     {
         id: "m6-dm",
         name: "BYD M6 DM",
-        startingPrice: "310.000.000",
+        startingPrice: "298.000.000",
         description:
             "MPV hybrid dengan efisiensi bahan bakar tinggi, tersedia varian Classic dan Cross.",
         image: "/images/products/m6-dm.jpg",
