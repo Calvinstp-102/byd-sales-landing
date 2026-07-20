@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
             userAgent: "*",
             allow: "/",
         },
-        sitemap: "https://domain-kamu.com/sitemap.xml",
+        sitemap: "https://www.bydsunterkelapagading.com/sitemap.xml",
     };
 }
