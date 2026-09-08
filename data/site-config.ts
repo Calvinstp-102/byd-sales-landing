@@ -14,7 +14,7 @@ export const siteConfig = {
         "Kelapa Gading",
         "Sunter",
         "Tanjung Priok",
-        "Jakarta Utara",
+        "Jabodetabek",
     ],
 
     address: "RT.3/RW.11, Sunter Jaya, Tanjung Priok, Jakarta Utara 14360",
