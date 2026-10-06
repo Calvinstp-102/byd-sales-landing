@@ -8,7 +8,7 @@ export const siteConfig = {
     email: "", // belum ada dari klien, dikosongin dulu — lihat catatan di bawah
 
     profilePhoto: "/images/profile-placeholder.jpeg",
-    pricelistImage: "/images/pricelist-marvel-yang.jpeg", // gambar daftar harga dari Marvel
+    pricelistImage: "/images/pricelist-marvel-yang-06102026.jpeg", // gambar daftar harga dari Marvel
 
     serviceAreas: [
         "Kelapa Gading",

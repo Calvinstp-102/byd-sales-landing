@@ -12,7 +12,7 @@ export const products: Product[] = [
     {
         id: "seal",
         name: "BYD Seal",
-        startingPrice: "630.500.000",
+        startingPrice: "639.000.000",
         description:
             "Sedan listrik dengan desain aerodinamis dan performa berkendara yang halus.",
         image: "/images/products/seal.jpg",
@@ -42,7 +42,7 @@ export const products: Product[] = [
     {
         id: "denza-d9",
         name: "Denza D9",
-        startingPrice: "935.000.000",
+        startingPrice: "950.000.000",
         description:
             "MPV listrik premium dengan kabin luas dan desain mewah, cocok untuk perjalanan keluarga jarak jauh.",
         image: "/images/products/denza-d9.jpg",
@@ -52,22 +52,22 @@ export const products: Product[] = [
     {
         id: "sealion-7",
         name: "BYD Sealion 7",
-        startingPrice: "620.500.000",
+        startingPrice: "629.000.000",
         description:
             "SUV coupe listrik dengan desain sporty dan performa tangguh untuk berbagai medan.",
         image: "/images/products/sealion-7.jpg",
         featured: false,
-        benefits: ["Jarak tempuh 542–567 km / Baterai 82,56 kWh"],
+        benefits: ["Jarak tempuh 542–667 km / Baterai 82,56 kWh"],
     },
     {
         id: "m6",
         name: "BYD M6",
-        startingPrice: "383.000.000",
+        startingPrice: "395.000.000",
         description:
             "MPV listrik keluarga dengan pilihan konfigurasi 6 atau 7 seater.",
         image: "/images/products/m6.jpg",
         featured: false,
-        benefits: ["Jarak tempuh 420–530 km / Baterai 55,4–71,8 kWh"],
+        benefits: ["Jarak tempuh 450–530 km / Baterai 58–71,8 kWh"],
     },
     {
         id: "m6-dm",
@@ -82,7 +82,7 @@ export const products: Product[] = [
     {
         id: "dolphin",
         name: "BYD Dolphin",
-        startingPrice: "360.500.000",
+        startingPrice: "369.000.000",
         description:
             "Hatchback listrik lincah, cocok untuk mobilitas harian di perkotaan.",
         image: "/images/products/dolphin.jpg",
